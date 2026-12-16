@@ -73,7 +73,7 @@ function getTagCandidates(container, tags, logContainer, imageDigestMap = new Ma
     const matchingDigest = imageDigestMap?.get(container.image.digest?.value);
 
     if (matchingDigest) {
-        filteredTags = tags.filter((tag) => matchingDigest.tags.includes(tag));
+        filteredTags = filteredTags.filter((tag) => matchingDigest.tags.includes(tag));
         logContainer.debug(`[TagFilter] After digest map filter: ${filteredTags.length} tags`);
     } else {
         // Fallback exclusion of "latest" unless it matches `includeTags`
